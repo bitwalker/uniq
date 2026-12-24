@@ -26,9 +26,13 @@ defmodule Uniq.UUIDConversionTest do
           "urn:uuid:" <> @uuid <> "0",
           "urn:uuid:" <> String.replace(@uuid, "d", "z"),
           "urn:uuid:" <> @urn,
+          "urn:uuid:" <> Base.encode16(@raw),
+          "urn:uuid:" <> Base.url_encode64(@raw, padding: false),
           "URN:UUID:" <> @uuid
         ] do
       assert_raise ArgumentError, fn -> UUID.string_to_binary!(urn) end
+      assert {:error, _} = UUID.parse(urn)
+      refute UUID.valid?(urn)
     end
   end
 

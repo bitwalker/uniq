@@ -33,6 +33,12 @@
   by RFC 9562. The previous calculation used the wrong epoch and scale and lost
   fractional-second information.
 
+- `parse/1` and `valid?/1` accept a URN only in the canonical form
+  `urn:uuid:` followed by the 36-character hyphenated UUID, as
+  `string_to_binary!/1` and the Ecto callbacks already did. Inputs such as
+  `urn:uuid:urn:uuid:<uuid>` or `urn:uuid:` followed by the hex or slug form
+  were previously reported as valid but could not be converted.
+
 ### Migrating UUIDv1/v6 generation
 
 Newly generated v1/v6 timestamps jump **forward** from the old range: around

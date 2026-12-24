@@ -464,7 +464,7 @@ defmodule Uniq.UUID do
   @spec parse(binary) :: {:ok, info} | {:error, term}
   def parse(bin)
 
-  def parse("urn:uuid:" <> uuid) do
+  def parse("urn:uuid:" <> <<uuid::bytes(36)>>) do
     with {:ok, uuid} <- parse(uuid) do
       {:ok, %{uuid | format: :urn}}
     end
